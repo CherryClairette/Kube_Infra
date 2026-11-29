@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: keycloak
+
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: platform
+    includeSelectors: false
+
+resources:
+  - namespace.yaml
+  - sealed-secret.yaml   # created by ../make-sealed-secrets.sh
+  - postgres.yaml
+  - keycloak.yaml
+  - https-route.yaml
+  - http-route.yaml
+
+configMapGenerator:
+  - name: keycloak-realm
+    files:
+      - kube-realm.json=realm/kube-realm.json
