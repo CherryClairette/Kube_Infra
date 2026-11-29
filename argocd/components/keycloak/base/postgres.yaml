@@ -1,3 +1,8 @@
+# PostgreSQL database for Keycloak.
+# TEMPORARY STORAGE (emptyDir): the cluster has no StorageClass yet.
+# Data is lost when the pod restarts; Keycloak then re-imports the realm
+# (groups, testuser, dex client) from kube-realm.json on its next start.
+# TODO: switch to a PersistentVolumeClaim once EFS storage exists.
 apiVersion: v1
 kind: Service
 metadata:
@@ -64,14 +69,6 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /var/lib/postgresql/data
-  volumeClaimTemplates:
-    - metadata:
-        name: data
-      spec:
-        accessModes: ["ReadWriteOnce"]
-        # Uncomment and set if your cluster has no *default* StorageClass
-        # (check with: kubectl get storageclass). Use your EFS class here.
-        # storageClassName: CHANGE_ME
-        resources:
-          requests:
-            storage: 1Gi
+      volumes:
+        - name: data
+          emptyDir: {}
