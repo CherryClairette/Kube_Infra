@@ -2,3 +2,10 @@
 kube_control_plane_ip: "10.0.0.179"
 
 kube_pod_network_cidr: "192.168.0.0/16"
+
+# API server OIDC (dex). Must match the dex issuer and the dex client id that
+# Headlamp uses (staticClients id in argocd/components/dex/base/configmap.yaml).
+kube_oidc_issuer_url: "https://dex.13.135.22.141.sslip.io"
+kube_oidc_client_id: "headlamp"
+kube_oidc_username_claim: "email"
+kube_oidc_groups_claim: "groups"
