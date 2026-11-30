@@ -67,3 +67,22 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: web-harbor
+      protocol: HTTP
+      port: 8000
+      hostname: harbor.13.135.22.141.sslip.io
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: websecure-harbor
+      protocol: HTTPS
+      port: 8443
+      hostname: harbor.13.135.22.141.sslip.io
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: harbor-tls
+            namespace: traefik-tls
+      allowedRoutes:
+        namespaces:
+          from: All

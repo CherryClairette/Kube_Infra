@@ -1,0 +1,42 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: harbor
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "40"
+  labels:
+    app.kubernetes.io/name: harbor
+    app.kubernetes.io/part-of: platform
+    app.kubernetes.io/managed-by: argocd
+spec:
+  project: default
+  sources:
+    - repoURL: https://helm.goharbor.io
+      chart: harbor
+      targetRevision: v2.16.0
+      helm:
+        releaseName: harbor
+        valueFiles:
+          - $values/argocd/components/registry/harbor/values-dev.yaml
+    - repoURL: git@github.com:CherryClairette/Kube_Infra.git
+      targetRevision: feat/harbor
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: harbor
+  # The chart generates random secrets at every render, so Argo CD sees drift forever.
+  ignoreDifferences:
+    - kind: Secret
+      jsonPointers:
+        - /data/secret
+        - /data/CSRF_KEY
+        - /data/REGISTRY_HTTP_SECRET
+        - /data/JOBSERVICE_SECRET
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true
+      - RespectIgnoreDifferences=true

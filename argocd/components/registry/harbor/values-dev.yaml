@@ -1,0 +1,40 @@
+# TLS is terminated by Traefik (Gateway), like Argo CD and Keycloak.
+expose:
+  type: clusterIP
+  tls:
+    enabled: false
+  clusterIP:
+    name: harbor          # Service "harbor", port 80
+# Must be https: Harbor puts it in the token realm that `docker login` follows.
+externalURL: https://harbor.13.135.22.141.sslip.io
+
+existingSecretAdminPassword: harbor-admin
+existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
+
+# TEMPORARY STORAGE (emptyDir), same situation as Keycloak's postgres:
+# there is no StorageClass yet. Images are lost when pods restart,
+# including at the 9 PM shutdown.
+# TODO: set to true with an EFS-backed PVC once the storage component exists.
+persistence:
+  enabled: false
+
+trivy:
+  enabled: false          # the vulnerability scanner is heavy and not needed here
+
+# Keep the footprint small; check with `kubectl top nodes`.
+core:
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+registry:
+  resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
+jobservice:
+  resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 384Mi } }
+portal:
+  resources: { requests: { cpu: 25m, memory: 32Mi }, limits: { memory: 128Mi } }
+nginx:
+  resources: { requests: { cpu: 25m, memory: 32Mi }, limits: { memory: 128Mi } }
+database:
+  internal:
+    resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { memory: 512Mi } }
+redis:
+  internal:
+    resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }

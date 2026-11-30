@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: git@github.com:CherryClairette/Kube_Infra.git
-    targetRevision: dev
+    targetRevision: feat/harbor
     path: argocd/apps
     directory:
       recurse: true
