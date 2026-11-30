@@ -48,3 +48,41 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+          - name: web-dex
+      protocol: HTTP
+      port: 8000
+      hostname: dex.13.135.22.141.sslip.io
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: websecure-dex
+      protocol: HTTPS
+      port: 8443
+      hostname: dex.13.135.22.141.sslip.io
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: dex-staging-tls
+            namespace: traefik-tls
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: web-headlamp
+      protocol: HTTP
+      port: 8000
+      hostname: headlamp.13.135.22.141.sslip.io
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: websecure-headlamp
+      protocol: HTTPS
+      port: 8443
+      hostname: headlamp.13.135.22.141.sslip.io
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: headlamp-staging-tls
+            namespace: traefik-tls
+      allowedRoutes:
+        namespaces:
+          from: All

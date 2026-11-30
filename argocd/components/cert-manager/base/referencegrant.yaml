@@ -17,7 +17,7 @@ spec:
   to:
     - group: ""
       kind: Secret
-      name: whoami-staging-tls
+      name: dex-staging-tls
     - group: ""
       kind: Secret
-      name: argocd-staging-tls
+      name: headlamp-staging-tls

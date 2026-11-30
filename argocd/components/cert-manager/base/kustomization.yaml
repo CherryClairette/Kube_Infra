@@ -5,3 +5,5 @@ resources:
   - certificate-staging.yaml
   - argocd-certificate-staging.yaml
   - referencegrant.yaml
+  - dex-certificate-staging.yaml
+  - headlamp-certificate-staging.yaml
