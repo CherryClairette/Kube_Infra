@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dex
+  namespace: dex
+  labels:
+    app.kubernetes.io/name: dex
+data:
+  config.yaml: |
+    issuer: https://dex.13.135.22.141.sslip.io
+    storage:
+      type: kubernetes
+      config:
+        inCluster: true
+    web:
+      http: 0.0.0.0:5556
+    expandEnv: true
+    oauth2:
+      skipApprovalScreen: true
+    connectors:
+      - type: oidc
+        id: keycloak
+        name: Keycloak
+        config:
+          issuer: https://keycloak.13.135.22.141.sslip.io/realms/kube
+          clientID: dex
+          clientSecret: $KEYCLOAK_CLIENT_SECRET
+          redirectURI: https://dex.13.135.22.141.sslip.io/callback
+          scopes: [openid, profile, email, groups]
+          insecureEnableGroups: true
+    staticClients:
+      - id: headlamp
+        name: Headlamp
+        secretEnv: HEADLAMP_CLIENT_SECRET
+        redirectURIs:
+          - https://headlamp.13.135.22.141.sslip.io/oidc-callback
