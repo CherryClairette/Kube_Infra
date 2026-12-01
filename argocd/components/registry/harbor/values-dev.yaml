@@ -21,20 +21,35 @@ persistence:
 trivy:
   enabled: false          # the vulnerability scanner is heavy and not needed here
 
+# Chart 1.19.4 ships Harbor 2.15.4, whose images are amd64-only; the nodes are
+# ARM, so the images are pinned to v2.16.0 (multi-arch). Remove the image
+# overrides once a chart with appVersion >= 2.16.0 is released.
 # Keep the footprint small; check with `kubectl top nodes`.
 core:
+  image: { tag: v2.16.0 }
   resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
 registry:
+  registry:
+    image: { tag: v2.16.0 }
+  controller:
+    image: { tag: v2.16.0 }
   resources: { requests: { cpu: 100m, memory: 128Mi }, limits: { memory: 512Mi } }
 jobservice:
+  image: { tag: v2.16.0 }
   resources: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 384Mi } }
 portal:
+  image: { tag: v2.16.0 }
   resources: { requests: { cpu: 25m, memory: 32Mi }, limits: { memory: 128Mi } }
 nginx:
+  image: { tag: v2.16.0 }
   resources: { requests: { cpu: 25m, memory: 32Mi }, limits: { memory: 128Mi } }
 database:
   internal:
+    image: { tag: v2.16.0 }
     resources: { requests: { cpu: 100m, memory: 256Mi }, limits: { memory: 512Mi } }
 redis:
   internal:
+    image:
+      repository: goharbor/valkey-photon   # redis-photon is not published for 2.16
+      tag: v2.16.0
     resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
