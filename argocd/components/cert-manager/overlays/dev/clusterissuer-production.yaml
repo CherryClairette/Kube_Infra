@@ -10,7 +10,6 @@ metadata:
     app.kubernetes.io/managed-by: argocd
 spec:
   acme:
-    email: admin@gmail.com        # same as the staging issuer
     server: https://acme-v02.api.letsencrypt.org/directory
     privateKeySecretRef:
       name: letsencrypt-production-account-key
