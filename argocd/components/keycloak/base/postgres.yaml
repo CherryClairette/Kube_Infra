@@ -1,8 +1,6 @@
 # PostgreSQL database for Keycloak.
-# TEMPORARY STORAGE (emptyDir): the cluster has no StorageClass yet.
-# Data is lost when the pod restarts; Keycloak then re-imports the realm
-# (groups, testuser, dex client) from kube-realm.json on its next start.
-# TODO: switch to a PersistentVolumeClaim once EFS storage exists.
+# TEMPORARY STORAGE (emptyDir): switch to a PersistentVolumeClaim using
+# StorageClass efs-sc once the nfs-subdir-external-provisioner is synced.
 apiVersion: v1
 kind: Service
 metadata:
