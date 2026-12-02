@@ -3,17 +3,26 @@ kind: Kustomization
 namespace: kube-system
 
 helmCharts:
-  - name: aws-efs-csi-driver
-    repo: https://kubernetes-sigs.github.io/aws-efs-csi-driver
-    version: "3.1.7"
-    releaseName: aws-efs-csi-driver
+  - name: nfs-subdir-external-provisioner
+    repo: https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner
+    version: "4.0.18"
+    releaseName: nfs-subdir-external-provisioner
     namespace: kube-system
     valuesInline:
-      controller:
-        serviceAccount:
-          annotations:
-            # TODO: replace with actual IAM role ARN once school grants EFS access
-            eks.amazonaws.com/role-arn: "arn:aws:iam::ACCOUNT_ID:role/efs-csi-controller-role"
-
-resources:
-  - storageclass.yaml
+      nfs:
+        server: fs-0c00794798689ba22.efs.eu-west-2.amazonaws.com
+        path: /
+        mountOptions:
+          - nfsvers=4.1
+          - rsize=1048576
+          - wsize=1048576
+          - hard
+          - timeo=600
+          - retrans=2
+          - noresvport
+      storageClass:
+        name: efs-sc
+        defaultClass: true
+        reclaimPolicy: Retain
+        accessModes: ReadWriteMany
+        onDelete: retain
