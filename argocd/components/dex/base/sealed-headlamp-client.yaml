@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: dex-headlamp-client
+  namespace: dex
+spec:
+  encryptedData:
+    client-secret: AgCRL4MmqkvOjxWRdSy2YFRDr3mYvfMLFatpXmJ6uMoEJdn62iG3+ZPwwyMCpYnY1ogc011vwa06EuLXzlAXPpIasnOegRf/fgBT813FTB21qeCH2VowKUpgf0Jz7Lfz4UuK725E4v83R3R/rR2VLLoKGg0DkS/vMj4T3m2zzH9/i38vNAGKnbN/Mn9EjLc6C1zM6RXHqrJ2Eb6qwG7teIo96FXxn1to8dG3egKzSD7GQnrEtTzZq0cZ5rgQmiGf4FbzdmNmJ1J/9f3TPfGBK5QYM0AZRDgjTRSu8lWvaQszUVjv+fjjtUTMvO904gczc4bHnQGvXqvqF1NSpyNJBhacRRDhDNpy/DgX3mVdGEY/4rcJR8Z6DQP4UCTWhDzuOWWDwVSfpN6ERPLfuAWSUO6HJqxlcj6RZHBWS0HfaMRpfPsG4AOUj0CKfKeLWzOzP2H/z/3M7+AwsT0vWiWH/KbSa2iUWwrylwAJfgZstS/+eY6j6AUB/Y/dC4b2QHVP1DryYrrMWqploTerlogBGhjuOJroPFigz5R2dtuhQ+BLQ7igvQK4CDQY6vxlG7aa4ED74/03TMohOLYYxGtSlWvzp7X/4BhOmKR7cKSoOGD8NFMDbJJu1ZPzEX0ZZ2UVkSujDLCR9zLnAOunXxIFmxl/OBnY3cjoJz5UtzzIMp4ihihbpJVuChgQql8SflSKZ2NeFgW5YKXB9a96IrDBMdrzmXzugBvqdfHO1V1hO6ByHg==
+  template:
+    metadata:
+      name: dex-headlamp-client
+      namespace: dex

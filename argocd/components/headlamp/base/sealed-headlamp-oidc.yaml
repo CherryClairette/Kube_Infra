@@ -1,0 +1,13 @@
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: headlamp-oidc
+  namespace: headlamp
+spec:
+  encryptedData:
+    client-secret: AgCK3cBLYy5RikVGFXxtZJtIIerSV1rxcu/fEFe1ByjhU7Z0mfozbJVpyFhyafv0Z1/vJBVHlBgGjjc1uXj9u0wsNTIS7vy/gRHimINBV++5OeEMZsUAwuj75htGWzIWeUcqjb1Id7WGZ6Ab/xAZaWdUwoyicSGqHM0DQ+I2Sp77QIOpmZ8hbDKLzpNaRKYtos2mRloFJ+O6sEIjgeJgj7eTdLYedx5JC8lMbgEBRdEqqVm/xxa5y1MfIEK2j/4Ti2zm/fqkv+j0Zx2iRWGzPxFMRKeftNLAehMtzZ1LZ3ehbX0tRyoP6SZTavv1ahYNE++I9OSgWnX7Sc9f0bX5RK7mBzIECyKa0bkvXwcoDC5xpd1jSvvspKjI/mKcRs2FLL+kGuBO/nXP4aYG0p5RGnDJK07Y8QmN8TbWXMvOKmbH+D6PLHfRBUomz/ZCqWVaRjX7a4F+s2wUxxLweeqDkLYwBAg7wgB9AqnJ2PeIXIi3mAJtQCgxYw5Ew19dn+vQk+Ng6AKxBnNWhPBc26MYmHSyAsYGAPjloFXzest051x5gE6f31IpLKXJ+7+TdBoKXDV0e19BkCiTrCVXiAM7v4BCtDhvZtpcLpi6vEvcW6zBmrj3thfbuVr63CPXESGuJH0Kq/0R7ytdkoH2nQNVH1Fyr7w7Bh8xE4CTv3QwVGYI5fSQ2CL7/Ftdu5i9L3Kznun6tmpfGm32Izo8fw1yZoZHidDJIGnbFZmWicjGI/4GLA==
+  template:
+    metadata:
+      name: headlamp-oidc
+      namespace: headlamp
