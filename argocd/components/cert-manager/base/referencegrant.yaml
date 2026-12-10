@@ -24,3 +24,9 @@ spec:
     - group: ""
       kind: Secret
       name: keycloak-staging-tls
+    - group: ""
+      kind: Secret
+      name: dex-staging-tls
+    - group: ""
+      kind: Secret
+      name: headlamp-staging-tls
