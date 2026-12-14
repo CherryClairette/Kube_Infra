@@ -19,6 +19,18 @@
         { "type": "password", "value": "${TEST_USER_PASSWORD}", "temporary": false }
       ],
       "groups": ["/k8s-viewers"]
+    },
+    {
+      "username": "testadmin",
+      "email": "testadmin@example.com",
+      "emailVerified": true,
+      "firstName": "Test",
+      "lastName": "Admin",
+      "enabled": true,
+      "credentials": [
+        { "type": "password", "value": "${TEST_USER_PASSWORD}", "temporary": false }
+      ],
+      "groups": ["/k8s-admins"]
     }
   ],
   "clients": [
