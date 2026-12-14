@@ -20,7 +20,7 @@ spec:
         valueFiles:
           - $values/argocd/components/registry/harbor/values-dev.yaml
     - repoURL: git@github.com:CherryClairette/Kube_Infra.git
-      targetRevision: feat/harbor
+      targetRevision: dev
       ref: values
   destination:
     server: https://kubernetes.default.svc
