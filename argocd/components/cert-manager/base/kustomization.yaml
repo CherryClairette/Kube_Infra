@@ -6,3 +6,4 @@ resources:
   - argocd-certificate-staging.yaml
   - referencegrant.yaml
   - keycloak-certificate-staging.yaml
+  - harbor-certificate.yaml

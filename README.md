@@ -103,6 +103,8 @@ Applications and services reachable from a web browser:
 | Service / App | Description | Link |
 |---------------|-------------|------|
 | Argo CD UI | GitOps dashboard: status of every deployed application | https://argocd.13.135.22.141.sslip.io |
+| Keycloak | IdP (Identity Provider) for SSO (Single Sign-On) | https://keycloak.13.135.22.141.sslip.io |
+| Harbor | Kubernetes registry to store and manage container images and other artifacts | https://harbor.13.135.22.141.sslip.io |
 | Test app | Temporary test application (`whoami`) that checks the whole chain | https://app.13.135.22.141.sslip.io |
 | sample-app-master | The project's application | TBD |
 
