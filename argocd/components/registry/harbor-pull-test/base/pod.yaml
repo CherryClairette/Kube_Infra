@@ -1,0 +1,18 @@
+# Acceptance test: a pod pulls a private image from Harbor using the
+# pull-only robot account stored in the "harbor-pull" Secret.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: harbor-pull-test
+  labels:
+    app.kubernetes.io/name: harbor-pull-test
+spec:
+  imagePullSecrets:
+    - name: harbor-pull
+  containers:
+    - name: busybox
+      image: harbor.13.135.22.141.sslip.io/yr-testing/busybox:1.37
+      command: ["sleep", "3600"]
+      resources:
+        requests: { cpu: 10m, memory: 8Mi }
+        limits: { memory: 32Mi }
