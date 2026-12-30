@@ -11,12 +11,15 @@ externalURL: https://harbor.13.135.22.141.sslip.io
 existingSecretAdminPassword: harbor-admin
 existingSecretAdminPasswordKey: HARBOR_ADMIN_PASSWORD
 
-# TEMPORARY STORAGE (emptyDir), same situation as Keycloak's postgres:
-# there is no StorageClass yet. Images are lost when pods restart,
-# including at the 9 PM shutdown.
-# TODO: set to true with an EFS-backed PVC once the storage component exists.
 persistence:
-  enabled: false
+  enabled: true
+  persistentVolumeClaim:
+    registry:
+      existingClaim: harbor-registry
+    database:
+      existingClaim: harbor-database
+    redis:
+      existingClaim: harbor-redis
 
 trivy:
   enabled: false          # the vulnerability scanner is heavy and not needed here

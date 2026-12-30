@@ -8,5 +8,6 @@ labels:
 resources:
   - namespace.yaml
   - sealed-harbor-admin.yaml   # generated below
+  - pvcs.yaml
   - https-route.yaml
   - http-route.yaml
