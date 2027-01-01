@@ -11,10 +11,31 @@ metadata:
     app.kubernetes.io/managed-by: argocd
 spec:
   project: default
+  # Native Helm source: Kustomize helmCharts needs --enable-helm, which Argo CD lacks here.
   source:
-    repoURL: git@github.com:CherryClairette/Kube_Infra.git
-    targetRevision: dev
-    path: argocd/components/efs-csi/overlays/dev
+    repoURL: https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner
+    chart: nfs-subdir-external-provisioner
+    targetRevision: "4.0.18"
+    helm:
+      releaseName: nfs-subdir-external-provisioner
+      valuesObject:
+        nfs:
+          server: fs-0c00794798689ba22.efs.eu-west-2.amazonaws.com
+          path: /
+          mountOptions:
+            - nfsvers=4.1
+            - rsize=1048576
+            - wsize=1048576
+            - hard
+            - timeo=600
+            - retrans=2
+            - noresvport
+        storageClass:
+          name: efs-sc
+          defaultClass: true
+          reclaimPolicy: Retain
+          accessModes: ReadWriteMany
+          onDelete: retain
   destination:
     server: https://kubernetes.default.svc
     namespace: kube-system
